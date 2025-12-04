@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Rifki & Afrida</title>
+    <!-- Tailwind CSS untuk styling cepat -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Custom Fonts */
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-sans {
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 40px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+        
+        .animate-pulse-soft {
+            animation: pulse-soft 2s infinite;
+        }
+
+        .music-spin {
+            animation: spin-slow 4s linear infinite;
+        }
+
+        /* Backgrounds & Textures */
+        .bg-texture {
+            background-color: #fcfcfc;
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Countdown Box Style */
+        .countdown-box {
+            min-width: 70px;
+        }
+
+        /* Hide scrollbar when modal is open */
+        body.modal-open {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-texture modal-open">
+
+    <!-- AUDIO BACKGROUND -->
+    <!-- Menggunakan musik instrumental royalty free -->
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/10/14/audio_9939f792cb.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- TOMBOL MUSIK (Floating) -->
+    <button id="music-btn" class="fixed bottom-6 right-6 z-50 w-12 h-12 bg-[#B88E2F] text-white rounded-full shadow-lg flex items-center justify-center hidden" onclick="toggleMusic()">
+        <i class="fas fa-compact-disc text-2xl music-spin"></i>
+    </button>
+
+    <!-- OVERLAY / COVER DEPAN (Untuk Nama Penerima) -->
+    <div id="overlay" class="fixed inset-0 z-[100] bg-cover bg-center bg-no-repeat flex flex-col items-center justify-center text-center px-4 transition-transform duration-700 h-screen w-screen" 
+         style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+        
+        <h3 class="text-white text-lg tracking-widest mb-2 animate-fade-in-up">THE WEDDING OF</h3>
+        <h1 class="font-script text-6xl text-[#E5D283] mb-6 animate-fade-in-up" style="animation-delay: 0.2s;">Rifki & Afrida</h1>
+        
+        <div class="glass-card p-6 rounded-xl animate-fade-in-up" style="animation-delay: 0.4s; max-width: 90%;">
+            <p class="text-white mb-2">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <h2 id="guest-name" class="text-2xl font-bold text-[#E5D283] mb-4">Tamu Undangan</h2>
+            <p class="text-gray-200 text-sm italic mb-6">Mohon maaf apabila ada kesalahan penulisan nama & gelar</p>
+            
+            <button onclick="openInvitation()" class="bg-[#B88E2F] hover:bg-[#a07b27] text-white px-8 py-3 rounded-full font-semibold shadow-lg transition transform hover:scale-105 flex items-center gap-2 mx-auto">
+                <i class="fas fa-envelope-open"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content" class="hidden opacity-0 transition-opacity duration-1000">
+        
+        <!-- Hero Section -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center px-4 py-20 relative overflow-hidden">
+            <div class="absolute inset-0 -z-10 opacity-10">
+                <img src="https://www.svgrepo.com/show/331713/flower-bouquet.svg" class="absolute top-0 left-0 w-64 transform -rotate-45" alt="decoration">
+                <img src="https://www.svgrepo.com/show/331713/flower-bouquet.svg" class="absolute bottom-0 right-0 w-64 transform rotate-180" alt="decoration">
+            </div>
+
+            <p class="text-[#B88E2F] tracking-[0.2em] mb-4 uppercase text-sm" data-aos="fade-down">Save The Date</p>
+            <h1 class="font-script text-6xl md:text-8xl text-gray-800 mb-4" data-aos="zoom-in">Rifki & Afrida</h1>
+            <p class="text-gray-500 mb-8 italic">Kami mengundang Anda untuk merayakan momen bahagia kami</p>
+            
+            <div class="border-y border-gray-300 py-4 w-full max-w-lg">
+                <p class="text-xl font-bold text-gray-800">Sabtu, 06 Desember 2025</p>
+            </div>
+            
+            <!-- Animated Scroll Down -->
+            <div class="absolute bottom-10 animate-bounce">
+                <i class="fas fa-chevron-down text-[#B88E2F] text-2xl"></i>
+            </div>
+        </section>
+
+        <!-- Couple Section -->
+        <section class="py-20 px-4 bg-white">
+            <div class="max-w-4xl mx-auto text-center">
+                <img src="https://www.svgrepo.com/show/9696/bismillah.svg" alt="Bismillah" class="w-48 mx-auto mb-8 opacity-70">
+                <p class="text-gray-600 mb-12 leading-relaxed">
+                    "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang." <br>
+                    <span class="font-bold block mt-2">(QS. Ar-Rum: 21)</span>
+                </p>
+
+                <div class="flex flex-col md:flex-row justify-center items-center gap-12">
+                    <!-- Groom -->
+                    <div class="flex-1">
+                        <div class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-[#B88E2F] shadow-xl mb-6">
+                            <!-- Placeholder Photo Groom (Animated/Vector) -->
+                            <img src="https://www.svgrepo.com/show/382105/male-avatar-boy-face-man-user-5.svg" alt="Rifki" class="w-full h-full object-cover bg-[#f8f5f2]">
+                        </div>
+                        <h2 class="font-script text-4xl text-[#B88E2F] mb-2">Rifki</h2>
+                        <p class="font-bold text-gray-800">Rifki Agus Wahyudi</p>
+                        <!-- Removed parent info -->
+                        <a href="#" class="inline-block mt-3 text-gray-400 hover:text-[#B88E2F]"><i class="fab fa-instagram text-xl"></i></a>
+                    </div>
+
+                    <div class="text-4xl text-[#B88E2F] font-script">&</div>
+
+                    <!-- Bride -->
+                    <div class="flex-1">
+                        <div class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-[#B88E2F] shadow-xl mb-6">
+                            <!-- Placeholder Photo Bride (Animated/Vector) -->
+                            <img src="https://www.svgrepo.com/show/382099/female-avatar-girl-face-woman-user-2.svg" alt="Afrida" class="w-full h-full object-cover bg-[#f8f5f2]">
+                        </div>
+                        <h2 class="font-script text-4xl text-[#B88E2F] mb-2">Afrida</h2>
+                        <p class="font-bold text-gray-800">Afrida</p>
+                        <!-- Removed parent info -->
+                        <a href="#" class="inline-block mt-3 text-gray-400 hover:text-[#B88E2F]"><i class="fab fa-instagram text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Details & Countdown -->
+        <section class="py-20 px-4 bg-[#f8f5f2] relative">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="font-script text-5xl text-[#B88E2F] mb-12">Waktu & Tempat</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <!-- Akad Card -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-b-4 border-[#B88E2F]">
+                        <h3 class="font-script text-3xl mb-4 text-gray-800">Akad Nikah</h3>
+                        <div class="text-gray-600 space-y-2">
+                            <p><i class="far fa-calendar-alt mr-2 text-[#B88E2F]"></i> Sabtu, 6 Desember 2025</p>
+                            <p><i class="far fa-clock mr-2 text-[#B88E2F]"></i> 09.00 WITA - Selesai</p>
+                        </div>
+                    </div>
+
+                    <!-- Resepsi Card -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-b-4 border-[#B88E2F]">
+                        <h3 class="font-script text-3xl mb-4 text-gray-800">Resepsi</h3>
+                        <div class="text-gray-600 space-y-2">
+                            <p><i class="far fa-calendar-alt mr-2 text-[#B88E2F]"></i> Sabtu, 6 Desember 2025</p>
+                            <p><i class="far fa-clock mr-2 text-[#B88E2F]"></i> 11.00 WITA - Selesai</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="mb-12">
+                    <p class="font-bold text-lg mb-2">Lokasi Acara:</p>
+                    <p class="text-gray-600 max-w-lg mx-auto mb-6">
+                        Jl. Raya Ulakan-Karangasem No.81, Ulakan, Kec. Manggis, Kabupaten Karangasem, Bali 80871
+                    </p>
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3945.541304586948!2d115.5135243147831!3d-8.54378999385685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd2117565c40149%3A0x5030bfbca832040!2sJl.%20Raya%20Ulakan-Karangasem%20No.81%2C%20Ulakan%2C%20Kec.%20Manggis%2C%20Kabupaten%20Karangasem%2C%20Bali%2080871!5e0!3m2!1sen!2sid!4v1679000000000!5m2!1sen!2sid" 
+                        width="100%" height="300" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                    <br><br>
+                    <a href="https://goo.gl/maps/YOUR_MAP_LINK_HERE" target="_blank" class="bg-gray-800 text-white px-6 py-2 rounded-full hover:bg-gray-700 transition"><i class="fas fa-map-marker-alt mr-2"></i> Buka Google Maps</a>
+                </div>
+
+                <!-- Countdown -->
+                <div class="bg-[#B88E2F] text-white p-8 rounded-2xl shadow-xl max-w-3xl mx-auto">
+                    <h3 class="text-2xl mb-6 font-semibold">Menuju Hari Bahagia</h3>
+                    <div class="flex flex-wrap justify-center gap-4 text-center">
+                        <div class="countdown-box bg-white/20 p-3 rounded-lg backdrop-blur-sm">
+                            <span id="days" class="text-3xl font-bold block">00</span>
+                            <span class="text-xs uppercase">Hari</span>
+                        </div>
+                        <div class="countdown-box bg-white/20 p-3 rounded-lg backdrop-blur-sm">
+                            <span id="hours" class="text-3xl font-bold block">00</span>
+                            <span class="text-xs uppercase">Jam</span>
+                        </div>
+                        <div class="countdown-box bg-white/20 p-3 rounded-lg backdrop-blur-sm">
+                            <span id="minutes" class="text-3xl font-bold block">00</span>
+                            <span class="text-xs uppercase">Menit</span>
+                        </div>
+                        <div class="countdown-box bg-white/20 p-3 rounded-lg backdrop-blur-sm">
+                            <span id="seconds" class="text-3xl font-bold block">00</span>
+                            <span class="text-xs uppercase">Detik</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-[#333] text-white py-10 text-center relative overflow-hidden">
+            <div class="container mx-auto px-4 z-10 relative">
+                <h2 class="font-script text-5xl mb-6">Rifki & Afrida</h2>
+                <p class="mb-8 text-gray-400">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+                <hr class="border-gray-700 w-1/2 mx-auto mb-8">
+                <p class="text-sm text-gray-500">Made with ❤️ for Special Moment</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Use IIFE (Immediately Invoked Function Expression) to avoid global variable collisions
+        (function() {
+            // 1. GET URL PARAMETER FOR GUEST NAME
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestName = urlParams.get('to');
+            const guestElement = document.getElementById('guest-name');
+            
+            if (guestName) {
+                guestElement.innerText = guestName;
+            } else {
+                guestElement.innerText = "Tamu Undangan";
+            }
+
+            // 2. SETUP ELEMENTS
+            const overlay = document.getElementById('overlay');
+            const mainContent = document.getElementById('main-content');
+            const musicBtn = document.getElementById('music-btn');
+            const audio = document.getElementById('bg-music');
+            const body = document.body;
+            let isPlaying = false;
+
+            // 3. DEFINE FUNCTIONS AND EXPOSE TO WINDOW
+            // We must explicitly attach these to 'window' so the HTML onclick="..." attributes can find them
+            
+            window.openInvitation = function() {
+                // Hilangkan overlay
+                overlay.style.transform = 'translateY(-100%)';
+                
+                // Tampilkan konten utama
+                mainContent.classList.remove('hidden');
+                setTimeout(() => {
+                    mainContent.style.opacity = '1';
+                    body.classList.remove('modal-open');
+                }, 500);
+
+                // Putar musik
+                window.playMusic();
+                musicBtn.classList.remove('hidden');
+            };
+
+            window.playMusic = function() {
+                audio.volume = 0.5;
+                audio.play().then(() => {
+                    isPlaying = true;
+                }).catch(error => {
+                    console.log("Audio playback failed (usually due to browser policy): ", error);
+                });
+            };
+
+            window.toggleMusic = function() {
+                const icon = musicBtn.querySelector('i');
+                if (isPlaying) {
+                    audio.pause();
+                    icon.classList.remove('fa-compact-disc', 'music-spin');
+                    icon.classList.add('fa-play');
+                    isPlaying = false;
+                } else {
+                    audio.play();
+                    icon.classList.remove('fa-play');
+                    icon.classList.add('fa-compact-disc', 'music-spin');
+                    isPlaying = true;
+                }
+            };
+
+            // 4. COUNTDOWN TIMER
+            // Target: 6 Desember 2025, jam 09:00:00
+            const countDownDate = new Date("Dec 6, 2025 09:00:00").getTime();
+
+            // Use 'let' for the interval variable within this scope
+            let countdownInterval = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+
+                // Kalkulasi waktu
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Tampilkan hasil
+                const daysEl = document.getElementById("days");
+                const hoursEl = document.getElementById("hours");
+                const minutesEl = document.getElementById("minutes");
+                const secondsEl = document.getElementById("seconds");
+
+                if (daysEl) daysEl.innerText = days < 10 ? '0' + days : days;
+                if (hoursEl) hoursEl.innerText = hours < 10 ? '0' + hours : hours;
+                if (minutesEl) minutesEl.innerText = minutes < 10 ? '0' + minutes : minutes;
+                if (secondsEl) secondsEl.innerText = seconds < 10 ? '0' + seconds : seconds;
+
+                // Jika waktu habis
+                if (distance < 0) {
+                    clearInterval(countdownInterval);
+                    if (daysEl) daysEl.innerText = "00";
+                    if (hoursEl) hoursEl.innerText = "00";
+                    if (minutesEl) minutesEl.innerText = "00";
+                    if (secondsEl) secondsEl.innerText = "00";
+                }
+            }, 1000);
+        })();
+    </script>
+</body>
+</html>
